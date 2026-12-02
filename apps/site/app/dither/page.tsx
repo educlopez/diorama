@@ -4,6 +4,7 @@ import { Footer, Topbar } from "@/components/chrome";
 import { CodeRow } from "@/components/install";
 import { SkillCompare } from "@/components/skill-compare";
 import { DITHER, ditherPage, ditherPoster } from "@/lib/dither";
+import { DITHER_PUBLISHED, DITHER_UPDATED } from "@/lib/dither-dates";
 import { INSTALL_DITHER, REPO, SITE } from "@/lib/site";
 import "../worlds/worlds.css";
 import "../pixel/pixel.css";
@@ -21,6 +22,8 @@ const gallerySchema = {
   "@context": "https://schema.org",
   "@id": galleryUrl,
   "@type": "CollectionPage",
+  datePublished: DITHER_PUBLISHED,
+  dateModified: DITHER_UPDATED,
   name: "Diorama Dither live scenes",
   url: galleryUrl,
   mainEntity: {
@@ -65,6 +68,7 @@ export default function DitherPage() {
     <section className="col worlds-story" aria-labelledby="dither-story-title">
       <h2 id="dither-story-title">Not a new renderer.<br /><span>A finish of its own.</span></h2>
       <div>
+        <p className="worlds-honest">Gallery published <time dateTime={DITHER_PUBLISHED}>November 3, 2026</time>.</p>
         <p>Every frame is drawn at 360 by 280 and enlarged with square pixels. Surfaces use five close tones and a 4 by 4 ordered dither. The sun throws a hard shadow that darkens the ground&apos;s own colour. The yard, or the shore, fills the frame.</p>
         <p>One or two people do one looping action. A tap toggles one state: the smith rests, the beam goes out, the hour changes, the sails brake. A lamp is a paper box. A beam is a thin box of hard pixels.</p>
         <p className="worlds-honest">Pixel stays at 320 by 240 and 24 fps, with an 8 by 8 Bayer matrix and a ground that dissolves into the page. Dither keeps that kernel and changes the finish: 12 fps, a harder dither, a hard shadow, and a page held at or under 70 KB.</p>

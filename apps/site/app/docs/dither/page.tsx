@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Footer, Topbar } from "@/components/chrome";
 import { CodeRow } from "@/components/install";
 import { DITHER, DITHER_LINE_CAP, DITHER_PAGE_BYTES } from "@/lib/dither";
+import { DITHER_PUBLISHED, DITHER_UPDATED } from "@/lib/dither-dates";
 import { INSTALL_DITHER, REPO, SITE } from "@/lib/site";
 import "./guide.css";
 
@@ -19,6 +20,8 @@ const guideUrl = `${SITE}${path}`;
 const guideSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
+  datePublished: DITHER_PUBLISHED,
+  dateModified: DITHER_UPDATED,
   headline: title,
   description,
   inLanguage: "en",
@@ -35,6 +38,7 @@ export default function DitherGuide() {
     <Topbar active="docs" />
     <header className="header" style={{ paddingBottom: 48 }}>
       <p className="badge">Diorama / Dither</p><h1 className="title">A yard.<br />In hard pixels.</h1>
+      <p className="note">Guide published <time dateTime={DITHER_PUBLISHED}>November 3, 2026</time>.</p>
       <p className="subtitle">Build an isometric miniature on the Pixel kernel, then finish it as a dithered yard: 360 by 280, five close tones, a 4 by 4 ordered dither, a hard shadow and one tap that toggles a state. One offline HTML file of at most 70 KB.</p>
       <div className="cta-row"><a className="btn btn--primary" href="/dither">See the live scenes</a><a className="btn btn--secondary" href="/docs/pixel">Pixel guide</a></div>
     </header>
