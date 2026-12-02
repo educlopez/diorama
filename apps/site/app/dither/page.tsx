@@ -4,7 +4,7 @@ import { Footer, Topbar } from "@/components/chrome";
 import { CodeRow } from "@/components/install";
 import { SkillCompare } from "@/components/skill-compare";
 import { DITHER, ditherPage, ditherPoster } from "@/lib/dither";
-import { INSTALL_DITHER, REPO } from "@/lib/site";
+import { INSTALL_DITHER, REPO, SITE } from "@/lib/site";
 import "../worlds/worlds.css";
 import "../pixel/pixel.css";
 import "./dither.css";
@@ -16,9 +16,33 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
+const galleryUrl = `${SITE}/dither`;
+const gallerySchema = {
+  "@context": "https://schema.org",
+  "@id": galleryUrl,
+  "@type": "CollectionPage",
+  name: "Diorama Dither live scenes",
+  url: galleryUrl,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: DITHER.length,
+    itemListElement: DITHER.map((scene, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: scene.title,
+        description: scene.means,
+        url: `${galleryUrl}#${scene.name}`,
+        image: `${SITE}${ditherPoster(scene.name)}`,
+      },
+    })),
+  },
+};
 
 export default function DitherPage() {
   return <main id="main" className="app worlds-page pixel-page dither-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema).replace(/</g, "\\u003c") }} />
     <Topbar active="dither" />
     <header className="worlds-hero col">
       <div><a className="worlds-family" href="/">Part of Diorama</a><h1>The yard fills the frame.<br /><span>Hard pixels.</span></h1></div>
