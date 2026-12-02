@@ -3,19 +3,35 @@ import { pageMetadata } from "@/lib/seo";
 import { Footer, Topbar } from "@/components/chrome";
 import { CodeRow } from "@/components/install";
 import { DITHER, DITHER_LINE_CAP, DITHER_PAGE_BYTES } from "@/lib/dither";
-import { INSTALL_DITHER, REPO } from "@/lib/site";
+import { INSTALL_DITHER, REPO, SITE } from "@/lib/site";
 import "./guide.css";
 
+const title = "Diorama Dither guide";
+const description = "Install and use Diorama Dither: isometric yards on the Pixel kernel, with a 4 by 4 ordered dither, hard shadows and a support check. Setup, byte budget and embedding.";
+const path = "/docs/dither";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Diorama Dither guide",
-  description: "Install and use Diorama Dither: isometric yards on the Pixel kernel, with a 4 by 4 ordered dither, hard shadows and a support check. Setup, byte budget and embedding.",
-  path: "/docs/dither",
+  title,
+  description,
+  path,
 });
+const guideUrl = `${SITE}${path}`;
+const guideSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description,
+  inLanguage: "en",
+  mainEntityOfPage: { "@type": "WebPage", "@id": guideUrl },
+  url: guideUrl,
+  about: { "@id": `${SITE}/dither` },
+};
 const code = (value: string) => <div className="code-block"><pre><code>{value}</code></pre></div>;
 const left = (bytes: number) => DITHER_PAGE_BYTES - bytes;
 
 export default function DitherGuide() {
   return <main id="main" className="app dither-guide">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(guideSchema).replace(/</g, "\\u003c") }} />
     <Topbar active="docs" />
     <header className="header" style={{ paddingBottom: 48 }}>
       <p className="badge">Diorama / Dither</p><h1 className="title">A yard.<br />In hard pixels.</h1>
