@@ -31,8 +31,16 @@ export default function PixelPage() {
             <iframe src={pixelPage(s.name)} title={`${s.title}, animated pixel scene`} loading={i === 0 ? "eager" : "lazy"} />
           </div>
           <div className="pixel-caption">
-            <div><h2>{s.title}</h2><p>{s.means}</p><p className="pixel-hint">{s.hint}</p></div>
-            <div className="pixel-meta"><span>{s.duration} s loop · {kb(s.bytes)}</span><a href={pixelPage(s.name, false)} target="_blank" rel="noreferrer">Open scene <span aria-hidden="true">↗</span></a><a href={`${REPO}/blob/main/skills/diorama-pixel/examples/${s.name}.js`}>Source <span aria-hidden="true">↗</span></a></div>
+            <div>
+              <h2>{s.title}</h2><p>{s.means}</p><p className="pixel-hint">{s.hint}</p>
+              {s.name === "flower-stall" && <p className="pixel-hint">Open the downloaded HTML in your browser. It works offline, with nothing to install. See the <a className="underline underline-offset-2" href="/docs/pixel#pixel-embed">Pixel embedding guide</a> to use it on your site.</p>}
+            </div>
+            <div className="pixel-meta">
+              <span>{s.duration} s loop · {kb(s.bytes)}</span>
+              <a href={pixelPage(s.name, false)} target="_blank" rel="noreferrer">Open scene <span aria-hidden="true">↗</span></a>
+              {s.name === "flower-stall" && <a download="diorama-pixel-flower-stall.html" href={pixelPage(s.name, false)}>Download HTML</a>}
+              <a href={`${REPO}/blob/main/skills/diorama-pixel/examples/${s.name}.js`}>Source <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
       ))}
