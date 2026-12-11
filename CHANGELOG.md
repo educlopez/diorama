@@ -2,6 +2,25 @@
 
 All notable changes to Diorama are listed here. The versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and every version is a [release on GitHub](https://github.com/educlopez/diorama/releases) with the same notes. From 1.0.0 on, [release-please](https://github.com/googleapis/release-please) writes each new section from the pull requests merged since the last version (`feat:` under Added, `fix:` under Fixed, `perf:` and `refactor:` under Changed, `docs:` under Documentation) and opens the release pull request that publishes it.
 
+## [1.5.0](https://github.com/educlopez/diorama/compare/v1.4.0...v1.5.0) (2026-12-11)
+
+
+### Added
+
+* add an offline Pixel scene download ([96ae64b](https://github.com/educlopez/diorama/commit/96ae64bcc77a6b37c865dccdc21a30088a96be76))
+
+
+### Fixed
+
+* describe the Dither gallery and guide ([#46](https://github.com/educlopez/diorama/issues/46)) ([f959d21](https://github.com/educlopez/diorama/commit/f959d21220f6ffc3a238161e9f640cf81efb2e2f))
+* expose verified Dither publication dates ([#47](https://github.com/educlopez/diorama/issues/47)) ([4a3c765](https://github.com/educlopez/diorama/commit/4a3c7652c4762f78bb185e58ec045b3aec4b6e39))
+* **seo:** noindex demo pages, trim metas and bump next ([#44](https://github.com/educlopez/diorama/issues/44)) ([ffdc6d9](https://github.com/educlopez/diorama/commit/ffdc6d96ba70ed951f5c6ee1e9af0cad524676e8))
+
+
+### Documentation
+
+* add a runnable Pixel diorama quickstart ([#49](https://github.com/educlopez/diorama/issues/49)) ([be15bd8](https://github.com/educlopez/diorama/commit/be15bd8d6b4bc91beda65bd45ca832c1155c4220))
+
 ## [1.4.0](https://github.com/educlopez/diorama/compare/v1.3.0...v1.4.0) (2026-11-03)
 
 
