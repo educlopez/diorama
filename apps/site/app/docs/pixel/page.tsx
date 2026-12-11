@@ -19,9 +19,18 @@ export default function PixelGuide() {
       <div className="cta-row"><a className="btn btn--primary" href="/pixel">See the live scenes</a><a className="btn btn--secondary" href="/docs">SVG guide</a></div>
     </header>
     <section className="doc-content" aria-label="Pixel guide">
+      <div className="doc-section" id="pixel-quickstart"><h2 className="doc-section-title">Build your first pixel-art diorama</h2>
+        <p className="note">Start with the <a href="/pixel#flower-stall">Flower Stall scene</a>. Download its HTML from the gallery if you just want to try it offline. To make an editable copy, run this from a parent directory where you want to clone the repository. You need Git and Node.js 20+; no npm install is needed for these steps.</p>
+        {code(`git clone --depth 1 ${REPO}.git
+cd diorama
+cp skills/diorama-pixel/examples/flower-stall.js flower-stall.js
+node skills/diorama-pixel/scripts/build.mjs flower-stall.js pixel-flower-stall.html
+node skills/diorama-pixel/scripts/validate.mjs flower-stall.js pixel-flower-stall.html`)}
+        <p className="note">Open <code>pixel-flower-stall.html</code> in your browser. Hover over the stall, then tap the customer to make them wave. To customise it, edit the five colours in <code>materials.awning.ramp</code> in your copy of <code>flower-stall.js</code>, from darkest to lightest. Run the build and validation commands again, then refresh. When it is ready, <a href="#pixel-embed">embed your HTML file</a> on your site.</p>
+      </div>
       <div className="doc-section" id="pixel-install"><h2 className="doc-section-title">Install</h2>
         <CodeRow code={INSTALL_PIXEL} label="Copy Diorama Pixel install command" />
-        <p className="note"><code>--skill diorama-pixel</code> selects Pixel; the others are <code>--skill diorama</code> (SVG) and <code>--skill diorama-worlds</code>. All three live under <code>skills/</code> in the same repository. Add <code>-a claude-code</code> or <code>-a codex</code> to target one agent. Omit <code>-g</code> for a project-local install.</p>
+        <p className="note"><code>--skill diorama-pixel</code> selects Pixel; the others are <code>--skill diorama</code> (SVG), <code>--skill diorama-worlds</code> and <code>--skill diorama-dither</code>. All four live under <code>skills/</code> in the same repository. Add <code>-a claude-code</code> or <code>-a codex</code> to target one agent. Omit <code>-g</code> for a project-local install.</p>
         <p className="note">Node.js 20+ runs the build and the validator. The look (browser screenshots and checks) needs Chrome or Chromium and the skill’s one dev dependency, installed once with <code>npm ci --ignore-scripts --prefix &lt;skill-folder&gt;</code>. Built pages need nothing: no WebGL, no CDN, no network.</p>
       </div>
       <div className="doc-section" id="pixel-prompt"><h2 className="doc-section-title">Ask for a place</h2>
@@ -44,8 +53,8 @@ export default function PixelGuide() {
         <p className="note">The validator checks the declaration, the clock (no timers, no randomness), self-containment, the kernel byte for byte, the size and the pointer. The look opens the page with the network blocked and writes the still, four loop moments, hover, press and mobile captures; it checks motion, the loop seam, picking, reduced motion and the frame cost. Open the images too: checks do not judge the picture.</p>
       </div>
       <div className="doc-section" id="pixel-embed"><h2 className="doc-section-title">Embed</h2>
-        {code('<iframe\n  src="/pixel-bakery.html?embed"\n  title="A baker carrying loaves at a tiny bakery front"\n  style="width:100%;aspect-ratio:4/3;border:0"\n></iframe>')}
-        <p className="note"><code>?embed</code> fills the frame with the canvas and leaves the words to your page; the read-out stays in a corner. To mount without a frame, load the kernel and the scene as two scripts and call <code>Pixel.mount(Pixel.scenes.at(-1), canvas)</code>; the <a href={`${REPO}/blob/main/skills/diorama-pixel/references/scene-api.md`}>scene API reference</a> has a React component and the runtime contract.</p>
+        {code('<iframe\n  src="/pixel-flower-stall.html?embed"\n  title="A florist tying a bouquet at a tiny flower stall"\n  style="width:100%;aspect-ratio:4/3;border:0"\n></iframe>')}
+        <p className="note">Serve <code>pixel-flower-stall.html</code> at the path used by the frame. <code>?embed</code> fills the frame with the canvas and leaves the words to your page; the read-out stays in a corner. To mount without a frame, load the kernel and the scene as two scripts and call <code>Pixel.mount(Pixel.scenes.at(-1), canvas)</code>; the <a href={`${REPO}/blob/main/skills/diorama-pixel/references/scene-api.md`}>scene API reference</a> has a React component and the runtime contract.</p>
       </div>
       <div className="doc-section" id="pixel-tradeoffs"><h2 className="doc-section-title">Know the tradeoffs</h2>
         <p className="note">A frame costs about 4 ms on a laptop; the loop runs at 24 fps, sleeps offscreen and in hidden tabs, and holds a still frame under reduced motion. Performance has not been certified across physical phones.</p>
