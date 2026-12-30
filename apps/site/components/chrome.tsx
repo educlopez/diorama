@@ -1,3 +1,4 @@
+import { getProjects } from "@/lib/projects";
 import { AUTHOR, REPO } from "@/lib/site";
 
 export function Mark({ size = 22 }: { size?: number }) {
@@ -47,7 +48,8 @@ export function Topbar({ active }: { active?: "svg" | "how" | "docs" | "worlds" 
   );
 }
 
-export function Footer() {
+export async function Footer() {
+  const projects = await getProjects();
   return (
     <footer className="footer">
       <div className="footer-top">
@@ -80,6 +82,12 @@ export function Footer() {
             <p className="footer-col-title">Built on</p>
             <a href="https://nextjs.org">Next.js</a>
             <a href="https://vercel.com">Vercel</a>
+          </div>
+          <div className="footer-col">
+            <p className="footer-col-title">More from Eduardo</p>
+            {projects.map(({ name, note, url }) => (
+              <a href={url} key={url} title={note}>{name}</a>
+            ))}
           </div>
         </div>
       </div>
